@@ -1,0 +1,105 @@
+/* Основні налаштування */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    overflow-x: hidden; /* Заборона горизонтальної прокрутки */
+}
+
+/* Кольори та стиль */
+:root {
+    --bg-dark: #2d3436; /* Темний колір лівої панелі */
+    --accent-color: #ffd641; /* Яскравий акцентний колір (жовтий) */
+}
+
+.text-accent {
+    color: var(--accent-color) !important;
+}
+
+.divider {
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-color);
+}
+
+/* ЛІВА ПАНЕЛЬ (Статична на десктопі) */
+.left-panel {
+    background-color: var(--bg-dark);
+    /* Ключовий момент: на десктопі панель займає всю висоту і фіксується */
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    left: 0;
+    overflow-y: hidden; /* Щоб не з'являлася прокрутка на самій панелі */
+    color: #fff;
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.profile-pic {
+    max-width: 250px;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Кнопка Акцент */
+.btn-accent {
+    background-color: var(--accent-color);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-accent:hover {
+    background-color: #f7ca18; /* Трохи темніший жовтий при наведенні */
+    color: #000;
+}
+
+/* ПРАВА ПАНЕЛЬ */
+.right-panel {
+    background-color: #f9f9f9;
+}
+
+/* Стиль карток проєктів */
+.project-card {
+    transition: transform 0.3s ease, shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px); /* Ефект підняття при наведенні */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* АДАПТИВНІСТЬ (Мобільні пристрої) */
+@media (max-width: 768px) {
+    .left-panel {
+        height: auto; /* На мобілці панель стає звичайною та гортається разом з усіма */
+        position: static;
+        border-right: none;
+        padding-top: 50px;
+        padding-bottom: 30px;
+    }
+    
+    .left-content {
+        padding: 30px !important;
+    }
+
+    .profile-pic {
+        max-width: 180px; /* Зменшуємо фото на мобільному */
+    }
+
+    .display-5 {
+        font-size: 2.2rem; /* Менший заголовок на мобільному */
+    }
+
+    .right-panel {
+        padding: 30px !important;
+    }
+    
+    .social-icon {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    transform: scale(1.2); /* Іконка трохи збільшується */
+    opacity: 0.8;
+}
+}
